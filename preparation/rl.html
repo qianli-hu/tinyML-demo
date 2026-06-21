@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL for BAT — Interview Q&amp;A</title>
+<style>
+:root{
+  --paper:#efe9dc;--card:#fcfaf4;--ink:#23211c;--ink2:#403d34;--muted:#736e5f;
+  --rule:#d6cfbd;--rule2:#b2a98f;--ember:#a83a1c;--ember-d:#561c0d;--teal:#0b6470;
+  --rose:#a72f1e;--olive:#42610f;--amber:#9a6a0e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Avenir Next","Avenir","Helvetica Neue",Helvetica,sans-serif;font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 80px}
+.mono{font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace}
+.hero{background:var(--ember-d);color:#f7e9e3;padding:34px 24px 26px;border-bottom:3px solid var(--ember)}
+.hero .wrap{padding-bottom:0}
+.hero .kick{font:700 11px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#f0a98c}
+.hero h1{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;margin:.3em 0 .15em;font-size:32px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;color:#eccfc3;font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 6px}
+.toc a{font:600 12px/1 "SF Mono",ui-monospace,Menlo,monospace;text-decoration:none;color:var(--ember-d);background:var(--card);border:1px solid var(--rule2);border-radius:20px;padding:6px 12px}
+.toc a:hover{background:var(--ember);color:#fff;border-color:var(--ember)}
+.qa{background:var(--card);border:1px solid var(--rule2);border-left:5px solid var(--ember);border-radius:11px;padding:16px 20px;margin:18px 0;box-shadow:2px 3px 0 rgba(30,24,18,.05)}
+.qa h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:0 0 6px;font-size:20px;color:var(--ember-d);display:flex;align-items:baseline;gap:10px}
+.qa h2 .n{font:700 13px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--ember)}
+ul{margin:.4em 0;padding-left:20px}li{margin:5px 0;color:var(--ink2)}ul ul{margin:3px 0}
+b,strong{color:var(--ink)}
+code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.8px;background:#eee7d6;border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--ember-d)}
+mark{color:inherit;padding:0 .08em;border-radius:2px;font-weight:600}
+mark.a{background:linear-gradient(transparent 56%,#ffe08a 56%)}
+mark.t{background:linear-gradient(transparent 56%,#a5e5dc 56%)}
+mark.r{background:linear-gradient(transparent 56%,#ffc1b5 56%)}
+mark.g{background:linear-gradient(transparent 56%,#cdeaa3 56%)}
+.say{background:var(--ink);color:#f4efe4;border-radius:9px;padding:11px 15px 11px 46px;margin:12px 0 2px;font-size:14px;position:relative;font-style:italic}
+.say:before{content:"\201C";position:absolute;left:14px;top:2px;font-family:Georgia,serif;font-size:34px;color:#f0a98c;font-style:normal}
+.say b{color:#ffc7a0;font-style:normal}
+.ex{background:#fff7ef;border:1.5px solid #e8c3aa;border-radius:10px;padding:14px 16px;margin:12px 0}
+.ex .t{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-size:16px;font-weight:700;color:var(--ember-d);margin:0 0 6px}
+.ex .legend{background:#fdeede;border:1px dashed #e3a988;border-radius:7px;padding:8px 11px;font-size:12.6px;margin:6px 0 12px;line-height:1.7}
+.opt{border:1px solid var(--rule2);border-radius:8px;padding:9px 12px;margin:8px 0;background:#fdfbf6}
+.opt .h{font-weight:700;color:var(--ember-d);font-size:13.5px;margin-bottom:3px}
+.take{background:#e9f0d6;border:1px solid #bcd28a;border-radius:8px;padding:9px 13px;margin-top:10px;font-size:13.6px}
+.take b{color:var(--olive)}
+.kbd{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-weight:700}
+.core{background:var(--ember-d);color:#f7e9e3;border-radius:10px;padding:14px 18px;margin:24px 0 0;font-size:14.5px}
+.core b{color:#ffc7a0}
+.foot{margin-top:30px;padding-top:16px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
+@media print{.hero,.say,.core{-webkit-print-color-adjust:exact;print-color-adjust:exact}.qa,.ex{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="kick">BAT · Edge AI · interview Q&amp;A</div>
+  <h1>Reinforcement Learning for BAT</h1>
+  <p>5 quick pairs · each ends with a <b style="color:#fff">Say this</b> line · grounded in a TinyML DQN paper (aquaculture aerator on RP2040).</p>
+</div></div>
+<div class="wrap">
+
+<div class="toc">
+  <a href="#q1">Q1 why RL</a><a href="#q2">Q2 use-case</a><a href="#q3">Q3 math</a><a href="#q4">Q4 setup</a><a href="#q5">Q5 reward &amp; safety</a>
+</div>
+
+<div class="qa" id="q1">
+<h2><span class="n">Q1</span> Why RL at BAT?</h2>
+<ul>
+<li>Use RL when the problem is <mark class="a">sequential control, not just prediction</mark>.</li>
+<li>Supervised says <i>"dry-hit risk = high/low."</i> RL decides <i><mark class="t">"use LOW / MEDIUM / HIGH heating right now?"</mark></i></li>
+<li><b><mark class="r">Today's action changes future states:</mark></b> HIGH now → great aerosol immediately, but hotter coil → faster depletion → more battery sag → higher <i>future</i> dry-hit/harshness risk.</li>
+<li>Optimises a <b>sequence</b> under tradeoffs: taste, aerosol consistency, battery efficiency, dry-hit prevention, safety.</li>
+</ul>
+<div class="say">A supervised model predicts risk; <b>RL decides the action over time</b>. I'd use it only where today's action affects tomorrow's state — adaptive heating is the clean example.</div>
+</div>
+
+<div class="qa" id="q2">
+<h2><span class="n">Q2</span> Use-case scenario?</h2>
+<p style="margin:.3em 0"><b>Adaptive heating / power control.</b></p>
+<ul>
+<li><b><mark class="t">State</mark></b> (sensor vector): coil-temp proxy · battery voltage · airflow · puff duration · time since last puff · recent frequency · ambient temp · consumable condition · session stage · dry-hit risk estimate.</li>
+<li><b><mark class="t">Action</mark>:</b> <span class="kbd">{ LOW, MEDIUM, HIGH }</span> heating/voltage.</li>
+<li><b><mark class="t">Reward</mark>:</b> <mark class="g">+</mark> aerosol stability, taste proxy, temp-in-range, battery efficiency · <mark class="r">−</mark> overheating, dry-hit, harshness, oscillation, safety violation.</li>
+<li><mark class="r">Firmware hard limits always override</mark> the chosen action.</li>
+</ul>
+<div class="say">Each puff the agent reads device state and picks LOW/MED/HIGH to balance taste and aerosol against battery drain and dry-hit risk — with <b>firmware safety as a hard override</b>.</div>
+</div>
+
+<div class="qa" id="q3">
+<h2><span class="n">Q3</span> Math intuition (DQN)?</h2>
+<ul>
+<li>DQN learns <b><mark class="a">Q(state, action)</mark></b> = expected <b>long-term discounted reward</b>: <code>Q = r_now + γ·r_next + γ²·r_after + …</code></li>
+<li>It doesn't expand the whole series. <b><mark class="a">One-step bootstrapping (Bellman):</mark></b> <code>target = r + γ · max_a′ Q(s′, a′)</code> → <i>real immediate reward</i> + the network's <b>estimate</b> of the future from the next state.</li>
+<li>Bad outcomes (overheating, dry-hit) are learned at the bad state first, then <mark class="t">propagate backward</mark> to earlier states → the model learns to <mark class="g">cool down earlier</mark>.</li>
+<li><b>vs a bandit:</b> bandit learns <code>Q(action)</code> (no context); DQN learns <code>Q(state, action)</code> → <i>"HIGH good at cold-start, bad after repeated long puffs."</i></li>
+</ul>
+
+<div class="ex">
+<div class="t">⭐ Worked example — why <mark class="r">HIGH</mark> loses to <mark class="g">MEDIUM</mark> here</div>
+<div class="legend"><b>Chain to keep straight:</b> <mark class="t">state</mark> <code>sₜ</code> → <mark class="t">action</mark> <code>aₜ</code> → <mark class="a">immediate reward</mark> <code>rₜ</code> (real, fast) → <mark class="t">next state</mark> <code>sₜ₊₁</code> → <b>Q-values</b> (model's <i>estimate</i>) → <b>max</b> (best next action) → <mark class="a">discount</mark> <code>γ</code> → <mark class="a">target</mark> (what we train <code>Q</code> toward).</div>
+<p style="margin:.2em 0"><b>State</b> <code>sₜ</code> = chained long puffs · <mark class="r">coil-temp ↑</mark> · <mark class="r">battery sag</mark> · airflow normal</p>
+<div class="opt"><div class="h">▸ Option A — action <code>aₜ = HIGH</code></div>
+<ul style="margin:0">
+<li><b>immediate reward</b> <code>rₜ = +1</code> (vapor great <i>now</i>)</li>
+<li><b>next state</b> = hotter coil · <mark class="r">higher dry-hit risk</mark> · worse sag</li>
+<li>Q on <code>sₜ₊₁</code>: <code>LOW=−0.5, MED=−1.5, HIGH=−4.0</code> → <b>max</b> <code>= −0.5</code></li>
+<li><b>target</b> <code>= 1 + 0.95·(−0.5) =</code> <mark class="r"><code>0.525</code></mark></li>
+</ul></div>
+<div class="opt"><div class="h">▸ Option B — action <code>aₜ = MEDIUM</code></div>
+<ul style="margin:0">
+<li><b>immediate reward</b> <code>rₜ = +0.8</code></li>
+<li><b>next state</b> = <mark class="g">temp stable · dry-hit low · battery normal</mark></li>
+<li>Q on <code>sₜ₊₁</code>: <b>max</b> <code>= 3.0</code></li>
+<li><b>target</b> <code>= 0.8 + 0.95·3.0 =</code> <mark class="g"><code>3.65</code></mark></li>
+</ul></div>
+<div class="take"><b>→ Takeaway:</b> HIGH feels better <i>now</i> (<code>+1 &gt; +0.8</code>), but <b>MEDIUM's target <code>3.65</code> ≫ HIGH's <code>0.525</code></b> because it leads to a good next state. So the model learns <b><code>MEDIUM &gt; HIGH</code> in this state</b> — the whole point of <code>Q(state, action)</code> over a bandit.</div>
+</div>
+
+<div class="say">DQN estimates each action's long-term value by <b>one-step bootstrapping</b> — the real reward now plus a discounted estimate of the next state. Delayed consequences propagate backward, so it doesn't expand the whole future every step.</div>
+</div>
+
+<div class="qa" id="q4">
+<h2><span class="n">Q4</span> Setup — the paper, and how we'd do it?</h2>
+<ul>
+<li><b><mark class="r">Never train on the device.</mark></b> Pipeline: <code>offline sim / lab / logged data → train DQN → validate safety → quantize INT8 → deploy tiny model → firmware override</code></li>
+<li><b><mark class="a">On-device = inference only</mark></b> (weights fixed): read sensors → state → <code>Q(LOW/MED/HIGH)</code> → pick max → firmware checks limits → apply.</li>
+<li><b>The paper</b> (aquaculture, aerator OFF/LOW/HIGH): DQN compressed to MCU. Tiny net <mark class="t">4 → 16 → 16 → 3</mark>, <mark class="a">20.4 KB Flash · 6.1 KB SRAM · 3.2 ms</mark> on <b>RP2040</b>; reward <code>= 0.8·safety + 0.2·energy</code>.</li>
+<li><b>For BAT:</b> build a <mark class="t">heating simulator</mark> (coil dynamics, airflow, battery sag, depletion, dry-hit labels) → train offline → INT8 → ship the policy with a firmware safety layer.</li>
+</ul>
+<div class="say">Train the DQN offline in a simulator, validate, quantize to INT8, and ship only the small policy to the MCU — <b>the device infers, it doesn't learn</b>, and firmware enforces the hard safety limits.</div>
+</div>
+
+<div class="qa" id="q5">
+<h2><span class="n">Q5</span> Reward design &amp; safety <span style="font-size:12px;color:var(--muted)">(likely follow-up)</span></h2>
+<ul>
+<li>Immediate reward must be <mark class="a">engineer-defined &amp; fast to compute each step</mark> — sensor-based: temp-in-range, battery sag, power used, airflow, puff duration.</li>
+<li>Subjective targets (taste, harshness, satisfaction, longevity) aren't directly measurable → <mark class="t">proxy labels</mark>: lab sensory panels, a dry-hit classifier, aerosol-consistency, historical feedback.</li>
+<li><b><mark class="r">Safety must NOT live in the reward.</mark></b> <code>DQN chooses → firmware safety layer checks hard limits → final action</code> (e.g. <code>if coil_temp &gt; hard_limit: force LOW / shut off</code>).</li>
+</ul>
+<div class="say">Sensor-based rewards I compute every step; subjective ones like taste need proxy labels. But <b>safety never lives in the reward</b> — hard firmware limits override the policy.</div>
+</div>
+
+<div class="core"><b>The one core line:</b> Reward is <b>real feedback</b>; Q-value is the model's <b>estimate</b> of total future reward. DQN uses the real one-step reward to keep correcting that estimate.</div>
+
+<div class="foot">BAT edge-AI interview Q&amp;A · companion: <code>notes.html</code></div>
+</div>
+</body>
+</html>

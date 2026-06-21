@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battery / Remaining-Puffs — Pipeline &amp; Risk</title>
+<style>
+:root{
+  --paper:#e9e4d8; --card:#fbfaf5; --card2:#f3efe5; --ink:#191a16; --ink2:#3c3d36; --muted:#6d6a5d;
+  --rule:#cfc8b6; --rule2:#a79e87;
+  --teal:#0b6470; --teal-d:#073138; --teal-soft:#dfecee;
+  --navy:#26418c; --navy-soft:#e6eaf6;
+  --ochre:#9a6a0e; --ochre-soft:#f6ecd2;
+  --brick:#a72f1e; --brick-soft:#f6e3de;
+  --olive:#42610f; --olive-soft:#e9f0d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Avenir Next","Avenir","Helvetica Neue",Helvetica,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SF Mono","JetBrains Mono","Cascadia Code",ui-monospace,Menlo,monospace}
+.wrap{max-width:900px;margin:0 auto;padding:0 26px 90px}
+/* hero */
+.hero{position:relative;background:var(--teal-d);color:#eef6f6;padding:42px 26px 34px;overflow:hidden;border-bottom:3px solid var(--teal)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.18;
+  background-image:linear-gradient(var(--teal) 1px,transparent 1px),linear-gradient(90deg,var(--teal) 1px,transparent 1px);
+  background-size:26px 26px}
+.hero .wrap{position:relative;padding-bottom:0}
+.hero .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#7fd3dc;font-weight:700}
+.hero h1{margin:.3em 0 .2em;font-size:32px;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+.hero .sub{font-size:15px;color:#cfe6e7;max-width:660px}
+/* sections */
+h2{margin:46px 0 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);
+  font-weight:800;border-top:2px solid var(--ink);padding-top:9px;display:flex;align-items:baseline;gap:11px}
+h2 .n{font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--teal);font-size:13px;font-weight:700}
+h3{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+p{margin:.5em 0;color:var(--ink2)}
+.lead{font-size:15.5px;color:var(--ink)}
+b,strong{color:var(--ink)}
+code{background:var(--card2);border:1px solid var(--rule);padding:0 5px;border-radius:4px;font-size:12.5px;font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--teal-d)}
+.banner{background:var(--ink);color:#f2efe6;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px}
+.banner b{color:#ffd9a0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--rule2);border-radius:11px;padding:15px 17px;box-shadow:2px 3px 0 rgba(30,34,28,.05)}
+.card.v1{border-top:4px solid var(--teal)}
+.card.v2{border-top:4px solid var(--navy)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:5px;color:#fff;vertical-align:middle}
+.tag.v1{background:var(--teal)} .tag.v2{background:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.3px;background:var(--card);border:1px solid var(--rule2);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--teal-d);color:#dff0f1;font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td b{color:var(--teal-d)}
+ul{margin:.4em 0;padding-left:18px}li{margin:3px 0;color:var(--ink2)}
+.small{font-size:12.5px;color:var(--muted)}
+.foot{margin-top:50px;padding-top:18px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;background:var(--teal-d);color:#fff;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700}
+/* flowchart */
+.fc{margin:14px auto;max-width:560px}
+.fc-cap{font:700 10.5px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 12px}
+.fc-box{background:var(--card);border:1.5px solid var(--rule2);border-radius:8px;padding:9px 13px;font-size:13px;text-align:center;margin:0 auto;max-width:420px;color:var(--ink)}
+.fc-box .s{display:block;font:11px/1.3 "SF Mono",ui-monospace,Menlo,monospace;color:var(--muted);margin-top:3px}
+.fc-box.hd{background:var(--teal-d);color:#fff;border-color:var(--teal-d);font-weight:700}
+.fc-box.hd .s{color:#aee0e5}
+.fc-box.out{background:var(--olive-soft);border-color:#bcd28a;color:var(--olive);font-weight:700}
+.fc-dec{background:var(--ochre-soft);border:1.5px solid #e3c074;border-radius:8px;padding:9px 13px;font-size:13px;text-align:center;margin:0 auto;max-width:420px;color:#7a530a;font-weight:700}
+.fc-dec .s{display:block;font:11px/1.3 "SF Mono",ui-monospace,Menlo,monospace;font-weight:400;margin-top:3px}
+.fc-arr{text-align:center;color:var(--muted);font-size:11.5px;margin:5px 0;font-weight:700}
+.fc-arr b{color:var(--ink)}
+.fc-br{text-align:center;font-size:12px;margin:5px 0;font-weight:700;color:var(--brick)}
+.fc-br .bx{display:inline-block;background:var(--brick-soft);border:1.5px solid #dba99e;color:var(--brick);border-radius:7px;padding:5px 11px;margin-left:5px}
+.cyc{width:100%;max-width:560px;height:auto;display:block;margin:8px auto}
+@media (max-width:680px){.grid2{grid-template-columns:1fr}}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fc,.card,table,.cyc{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="kick">Vuse Edge AI · Use Case A</div>
+  <h1>Battery &amp; Remaining-Puffs</h1>
+  <div class="sub">A personalized estimate of how much vaping is left — framed as <b style="color:#fff">how the pipeline is managed</b>: risk, fallback, drift, eval, hardware tradeoffs. Not a model-math flex.</div>
+</div></div>
+<div class="wrap">
+
+<div class="banner"><b>Read as systems thinking.</b> The question isn't "which model" — it's how I own algorithmic risk: a bad reading, an unseen condition, a drifting battery, a different device. Every section maps to that.</div>
+
+<h2><span class="n">01</span> What I'm actually claiming</h2>
+<div class="grid2">
+<div class="card v1"><span class="tag v1">V1 · CONFIRMED</span> <b>ship on these</b>
+<ul class="small"><li>Battery level / status · low-battery state</li><li>Puff count · usage rate · usage pattern</li><li>Power / intensity setting</li><li>Liquid-level <i>estimate</i> (Ultra pods)</li><li>Pod / flavour metadata · device status</li></ul>
+<p class="small">→ a <b>behavioural predictor</b>: how fast battery level drops under this user's rate &amp; power.</p></div>
+<div class="card v2"><span class="tag v2">V2 · IF EXPOSED</span> <b>upgrade to physics</b>
+<ul class="small"><li>Raw voltage · voltage sag under load</li><li>Current draw · exact puff duration / interval</li><li>Coil &amp; internal resistance</li></ul>
+<p class="small">→ a <b>physics model</b>: coulomb-counting + ML correction + a daily aging update (§04).</p></div>
+</div>
+<p class="small"><b>The line:</b> "v1 ships on confirmed product signals. If firmware gives me voltage/current, it becomes physics-informed. I never assume the internal ones."</p>
+
+<h2><span class="n">02</span> Runtime pipeline</h2>
+<p class="lead">Safety is a <b>gate at the front</b> that can bypass everything — the model never sees a reading that already looks dangerous.</p>
+<div class="fc">
+  <div class="fc-cap">Fig 1 — per-reading data flow</div>
+  <div class="fc-box hd">Sensor reading<span class="s">poll confirmed signals</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-dec">Out-of-bounds gate?<span class="s">metric · composite · cluster-distance · anomaly-cache</span></div>
+  <div class="fc-br">YES <span class="bx">→ safe-state &amp; log (skip model)</span></div>
+  <div class="fc-arr">↓ <b>NO</b></div>
+  <div class="fc-box">Filter / smooth<span class="s">moving-avg · EWMA · Kalman</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-box">Optional 2nd rule check<span class="s">sanity guard on clean features</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-box hd">Model → remaining puffs / time<span class="s">v1 behavioural · v2 physics</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-box out">Output &amp; action<span class="s">estimate · charge nudge · lower intensity</span></div>
+</div>
+
+<h2><span class="n">03</span> Inside the safety gate</h2>
+<table>
+<tr><th>#</th><th>Check</th><th>Catches</th></tr>
+<tr><td>1</td><td>Single metric out of bounds</td><td>impossible battery jump · fault status</td></tr>
+<tr><td>2</td><td>Composite weighted score</td><td>several signals jointly crossing a limit</td></tr>
+<tr><td>3</td><td>Distance to a known-bad cluster</td><td>resembles previously-flagged behaviour</td></tr>
+<tr><td>4</td><td>Recent-anomaly <b>cache</b></td><td>new bad patterns, before a model is retrained</td></tr>
+</table>
+<p class="small">Any check trips → <b>safe-state + log</b>. The cache (4) is the fast patch between "noticed a problem" and "model handles it."</p>
+
+<h2><span class="n">04</span> The model — a two-loop cycle</h2>
+<p class="lead">A <b>fast</b> loop estimates "how full now"; a <b>slow daily</b> loop tracks "how aged." They feed each other — that feedback is the whole design.</p>
+<svg class="cyc" viewBox="0 0 580 210" role="img" aria-label="fast loop and slow loop feedback cycle">
+  <defs>
+    <marker id="aT" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#0b6470"/></marker>
+    <marker id="aN" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#26418c"/></marker>
+  </defs>
+  <rect x="22" y="62" width="232" height="86" rx="13" fill="#fbfaf5" stroke="#0b6470" stroke-width="2.2"/>
+  <rect x="326" y="62" width="232" height="86" rx="13" fill="#fbfaf5" stroke="#26418c" stroke-width="2.2"/>
+  <text x="138" y="92" text-anchor="middle" font-family="Avenir Next,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#073138">FAST loop</text>
+  <text x="138" y="111" text-anchor="middle" font-size="11.5" fill="#3c3d36">estimate charge now · per puff</text>
+  <text x="138" y="131" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#0b6470">v1 behavioural · v2 physics</text>
+  <text x="442" y="92" text-anchor="middle" font-family="Avenir Next,Helvetica,sans-serif" font-weight="700" font-size="15" fill="#1a2c5e">SLOW loop</text>
+  <text x="442" y="111" text-anchor="middle" font-size="11.5" fill="#3c3d36">track aging · once a day</text>
+  <text x="442" y="131" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#26418c">capacity · internal resistance</text>
+  <path d="M254,84 C292,46 288,46 326,84" fill="none" stroke="#0b6470" stroke-width="2.2" marker-end="url(#aT)"/>
+  <text x="290" y="40" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#0b6470">usage history →</text>
+  <path d="M326,126 C288,164 292,164 254,126" fill="none" stroke="#26418c" stroke-width="2.2" marker-end="url(#aN)"/>
+  <text x="290" y="184" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#26418c">← updated capacity &amp; resistance</text>
+</svg>
+<table>
+<tr><th>Loop</th><th>Estimates</th><th>v1</th><th>v2</th></tr>
+<tr><td><b>Fast</b> (per puff)</td><td>charge now (SoC)</td><td>decay-rate learning</td><td>coulomb-count + ML correction</td></tr>
+<tr><td><b>Slow</b> (daily)</td><td>aging (SoH)</td><td>usage-trend heuristic</td><td>ML re-fits capacity &amp; resistance</td></tr>
+</table>
+<p class="small">Separating a fast noisy signal from a slow structural one keeps each cheap and independently testable.</p>
+
+<h2><span class="n">05</span> Online vs offline — a sync cycle</h2>
+<svg class="cyc" viewBox="0 0 580 210" role="img" aria-label="device and cloud sync cycle">
+  <defs>
+    <marker id="bT" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#0b6470"/></marker>
+    <marker id="bN" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#26418c"/></marker>
+  </defs>
+  <rect x="22" y="62" width="232" height="86" rx="13" fill="#dfecee" stroke="#0b6470" stroke-width="2.2"/>
+  <rect x="326" y="62" width="232" height="86" rx="13" fill="#e6eaf6" stroke="#26418c" stroke-width="2.2"/>
+  <text x="138" y="90" text-anchor="middle" font-weight="700" font-size="15" fill="#073138" font-family="Avenir Next,Helvetica,sans-serif">DEVICE · online</text>
+  <text x="138" y="109" text-anchor="middle" font-size="11.5" fill="#3c3d36">safety gate · inference</text>
+  <text x="138" y="127" text-anchor="middle" font-size="11.5" fill="#3c3d36">light personalization</text>
+  <text x="442" y="90" text-anchor="middle" font-weight="700" font-size="15" fill="#1a2c5e" font-family="Avenir Next,Helvetica,sans-serif">CLOUD / APP · offline</text>
+  <text x="442" y="109" text-anchor="middle" font-size="11.5" fill="#3c3d36">training · aging-fit</text>
+  <text x="442" y="127" text-anchor="middle" font-size="11.5" fill="#3c3d36">fleet drift analysis</text>
+  <path d="M254,84 C292,46 288,46 326,84" fill="none" stroke="#0b6470" stroke-width="2.2" marker-end="url(#bT)"/>
+  <text x="290" y="40" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#0b6470">usage data (on sync) →</text>
+  <path d="M326,126 C288,164 292,164 254,126" fill="none" stroke="#26418c" stroke-width="2.2" marker-end="url(#bN)"/>
+  <text x="290" y="184" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#26418c">← model + params (OTA)</text>
+</svg>
+<p class="small">Inference + personalization must run <b>offline on the device</b> (the app isn't always connected). Training, aging-fit, and fleet drift live in the <b>cloud</b> and sync down. The split is a dial — more cloud is fine; the safety-critical parts stay on-device.</p>
+
+<h2><span class="n">06</span> Algorithmic-risk accountability</h2>
+<p class="small mono" style="letter-spacing:.04em">maps to the role's stated accountabilities</p>
+<table>
+<tr><th>Risk</th><th>How the pipeline owns it</th></tr>
+<tr><td><b>Model failures</b></td><td>gating + slow adoption · prefer simpler/stabler models · fall back simpler→rule · register the failure into the regression set</td></tr>
+<tr><td><b>Edge cases</b></td><td>detect from raw + features + model confidence · prevent via cleaning/normalization · reconcile via capping + cluster fallback</td></tr>
+<tr><td><b>Data drift</b></td><td>monitor feature frequency · behaviour drift (embeddings) · success-rate decay → refresh data → retrain (§08)</td></tr>
+<tr><td><b>Hardware variability</b></td><td>decides which model, training strategy, pipeline depth — folded into the latency tradeoff (§09)</td></tr>
+<tr><td><b>Unseen conditions</b></td><td>OOD → don't guess: widen estimate / simpler path / safe-state · log for next round</td></tr>
+</table>
+
+<h2><span class="n">07</span> Safety envelope &amp; fallback</h2>
+<div class="fc">
+  <div class="fc-cap">Fig 2 — fallback ladder (degrade, never guess)</div>
+  <div class="fc-dec">Inputs valid &amp; in-distribution?</div>
+  <div class="fc-br" style="color:var(--olive)">YES <span class="bx" style="background:var(--olive-soft);border-color:#bcd28a;color:var(--olive)">→ full model · tight estimate</span></div>
+  <div class="fc-arr">↓ partial / uncertain</div>
+  <div class="fc-box" style="background:var(--ochre-soft);border-color:#e3c074;color:#7a530a;font-weight:700">Degraded — simpler model · wider interval · coulomb-only</div>
+  <div class="fc-arr">↓ missing / OOD</div>
+  <div class="fc-box" style="background:var(--brick-soft);border-color:#dba99e;color:var(--brick);font-weight:700">Safe-state — coarse status only · never a number we don't believe</div>
+</div>
+<div class="banner"><b>Defined <u>with</u> other teams.</b> Operating envelopes &amp; safe-states are set jointly with <b>firmware</b> (the deterministic cell cutoff is theirs), <b>hardware</b>, <b>quality</b>, and <b>regulatory</b>. ML stays inside that envelope and only informs the user.</div>
+
+<h2><span class="n">08</span> Eval gates &amp; drift loop</h2>
+<table>
+<tr><th>Stage</th><th>Rule</th></tr>
+<tr><td><b>Gold + adversarial</b></td><td>hand-picked · must pass 100% (or correctly refuse)</td></tr>
+<tr><td><b>Regression set</b></td><td>accumulated hard cases · no backsliding to promote</td></tr>
+<tr><td><b>Model registry</b></td><td>versioned · reproducible · staged rollout</td></tr>
+<tr><td><b>Live drift</b></td><td>detected → refresh data → retrain → re-gate → redeploy</td></tr>
+</table>
+<p class="small">Production hard-cases → regression set → graduate into gold. The test suite hardens over time.</p>
+
+<h2><span class="n">09</span> Hardware variability &amp; latency</h2>
+<table>
+<tr><th>Hardware sets…</th><th>Effect</th></tr>
+<tr><td>Which model</td><td>cheaper chip → rules / small tree · better chip → deeper model</td></tr>
+<tr><td>Training strategy</td><td>per-device-type models · or one model + per-device calibration</td></tr>
+<tr><td>Pipeline depth</td><td>how big a filter/model fits the latency budget</td></tr>
+<tr><td>Validation</td><td>leave-one-batch / leave-one-device-out — never random (hides spread)</td></tr>
+</table>
+<p class="small"><b>Tradeoff:</b> better hardware tolerates a deeper structure; the architecture is fixed, the depth is dialled to the chip.</p>
+
+<h2><span class="n">10</span> What I'd confirm with BAT</h2>
+<ul class="small">
+<li>Which internal telemetry (V, I, durations) is exposed on-device → decides v1 vs v2.</li>
+<li>The real-time / latency envelope firmware holds for on-device compute.</li>
+<li>Edge-vs-cloud preference (the app may be a first-class compute surface).</li>
+<li>Deployment governance: registry, sign-off, OTA + rollback.</li>
+</ul>
+
+<div class="foot"><span class="pill">Use Case A</span> &nbsp; Battery / remaining-puffs. Companion: <code>design-drypuff.html</code>. Rationale: <code>docs/01_modeling-pipeline.md</code>.</div>
+</div>
+</body>
+</html>

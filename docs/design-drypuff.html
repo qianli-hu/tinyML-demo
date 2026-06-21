@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dry-Puff Prevention — Pipeline &amp; Risk</title>
+<style>
+:root{
+  --paper:#e9e4d8; --card:#fbfaf5; --card2:#f3efe5; --ink:#191a16; --ink2:#3c3d36; --muted:#6d6a5d;
+  --rule:#cfc8b6; --rule2:#a79e87;
+  --ember:#a83a1c; --ember-d:#561c0d; --ember-soft:#f6e3da;
+  --teal:#0b6470; --teal-soft:#dfecee;
+  --ochre:#9a6a0e; --ochre-soft:#f6ecd2;
+  --brick:#a72f1e; --brick-soft:#f6e3de;
+  --olive:#42610f; --olive-soft:#e9f0d6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Avenir Next","Avenir","Helvetica Neue",Helvetica,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.mono{font-family:"SF Mono","JetBrains Mono","Cascadia Code",ui-monospace,Menlo,monospace}
+.wrap{max-width:900px;margin:0 auto;padding:0 26px 90px}
+.hero{position:relative;background:var(--ember-d);color:#f7e9e3;padding:42px 26px 34px;overflow:hidden;border-bottom:3px solid var(--ember)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.16;
+  background-image:linear-gradient(var(--ember) 1px,transparent 1px),linear-gradient(90deg,var(--ember) 1px,transparent 1px);background-size:26px 26px}
+.hero .wrap{position:relative;padding-bottom:0}
+.hero .kick{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#f0a98c;font-weight:700}
+.hero h1{margin:.3em 0 .2em;font-size:32px;line-height:1.1;letter-spacing:-.01em;font-weight:700}
+.hero .sub{font-size:15px;color:#eccfc3;max-width:670px}
+h2{margin:46px 0 14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember-d);font-weight:800;border-top:2px solid var(--ink);padding-top:9px;display:flex;align-items:baseline;gap:11px}
+h2 .n{font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--ember);font-size:13px;font-weight:700}
+h3{font-size:15px;margin:18px 0 6px;color:var(--ink)}
+p{margin:.5em 0;color:var(--ink2)}
+.lead{font-size:15.5px;color:var(--ink)}
+b,strong{color:var(--ink)}
+code{background:var(--card2);border:1px solid var(--rule);padding:0 5px;border-radius:4px;font-size:12.5px;font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--ember-d)}
+.banner{background:var(--ink);color:#f2efe6;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px}
+.banner b{color:#ffc7a0}
+.def{background:var(--card2);border:1px solid var(--rule2);border-left:4px solid var(--ember);border-radius:8px;padding:11px 15px;margin:12px 0;font-size:13.4px}
+.def b{color:var(--ember-d)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border:1px solid var(--rule2);border-radius:11px;padding:15px 17px;box-shadow:2px 3px 0 rgba(30,28,24,.05)}
+.card.v1{border-top:4px solid var(--ember)} .card.v2{border-top:4px solid var(--teal)}
+.cause{background:var(--card);border:1px solid var(--rule2);border-radius:9px;padding:11px 13px;font-size:13px}
+.cause b{color:var(--ember-d)}
+.tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:5px;color:#fff;vertical-align:middle}
+.tag.v1{background:var(--ember)} .tag.v2{background:var(--teal)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.3px;background:var(--card);border:1px solid var(--rule2);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--ember-d);color:#f4ded5;font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ember-d)}
+ul{margin:.4em 0;padding-left:18px}li{margin:3px 0;color:var(--ink2)}
+.small{font-size:12.5px;color:var(--muted)}
+.foot{margin-top:50px;padding-top:18px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;background:var(--ember-d);color:#fff;border-radius:6px;padding:2px 9px;font-size:12px;font-weight:700}
+.fc{margin:14px auto;max-width:560px}
+.fc-cap{font:700 10.5px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;margin:0 0 12px}
+.fc-box{background:var(--card);border:1.5px solid var(--rule2);border-radius:8px;padding:9px 13px;font-size:13px;text-align:center;margin:0 auto;max-width:430px;color:var(--ink)}
+.fc-box .s{display:block;font:11px/1.3 "SF Mono",ui-monospace,Menlo,monospace;color:var(--muted);margin-top:3px}
+.fc-box.hd{background:var(--ember-d);color:#fff;border-color:var(--ember-d);font-weight:700}
+.fc-box.hd .s{color:#f0bca9}
+.fc-dec{background:var(--ochre-soft);border:1.5px solid #e3c074;border-radius:8px;padding:9px 13px;font-size:13px;text-align:center;margin:0 auto;max-width:430px;color:#7a530a;font-weight:700}
+.fc-dec .s{display:block;font:11px/1.3 "SF Mono",ui-monospace,Menlo,monospace;font-weight:400;margin-top:3px}
+.fc-arr{text-align:center;color:var(--muted);font-size:11.5px;margin:5px 0;font-weight:700}
+.fc-arr b{color:var(--ink)}
+.fc-br{text-align:center;font-size:12px;margin:5px 0;font-weight:700;color:var(--brick)}
+.fc-br .bx{display:inline-block;background:var(--brick-soft);border:1.5px solid #dba99e;color:var(--brick);border-radius:7px;padding:5px 11px;margin-left:5px}
+.tier{display:flex;align-items:center;gap:10px;border:1.5px solid var(--rule2);border-radius:9px;padding:9px 13px;margin:7px 0;background:var(--card);font-size:13.2px}
+.tier .lv{font:800 11px/1 "SF Mono",ui-monospace,Menlo,monospace;padding:4px 9px;border-radius:6px;color:#fff;flex:0 0 auto;letter-spacing:.05em}
+.cyc{width:100%;max-width:560px;height:auto;display:block;margin:8px auto}
+@media (max-width:680px){.grid2,.grid4{grid-template-columns:1fr}}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.fc,.card,table,.cyc,.tier{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="kick">Vuse Edge AI · Use Case B · the bar-raiser</div>
+  <h1>Dry-Puff Prevention</h1>
+  <div class="sub">Catch the risk of a burnt, harmful puff <b style="color:#fff">before</b> it happens. Framed as pipeline management — risk, fallback, drift, eval, hardware — not a model-math flex.</div>
+</div></div>
+<div class="wrap">
+
+<div class="banner"><b>Why it matters.</b> A dry puff is thermal runaway (≈200→350°C+) → pyrolysis → harmful carbonyls (formaldehyde, acrolein) + scorched taste. It's the boundary between a vapour device and a hazard — so prevention is a <b>health + trust</b> feature.</div>
+
+<h2><span class="n">01</span> What I'm actually claiming</h2>
+<div class="grid2">
+<div class="card v1"><span class="tag v1">V1 · CONFIRMED</span> <b>risk prediction</b>
+<ul class="small"><li>Liquid-level estimate · intensity setting</li><li>Puff count · usage rate · chain-use pattern</li><li>Pod near end-of-life · flavour metadata</li></ul>
+<p class="small">→ predict the <b>probability of a risky state soon</b>, and soft-limit. Not a real-time thermal detector.</p></div>
+<div class="card v2"><span class="tag v2">V2 · IF EXPOSED</span> <b>real-time detection</b>
+<ul class="small"><li>Coil voltage / current → resistance R=V/I</li><li>dR/dt · inferred coil temperature · airflow</li></ul>
+<p class="small">→ catch the early heat signature <b>mid-puff</b> and reduce power before the burn.</p></div>
+</div>
+<div class="def"><b>Plain terms.</b> <b>Mid-puff reduction</b> = lower power <i>partway through a single puff</i> (needs fast electrical telemetry = v2). <b>Next-puff adjustment</b> = lower the baseline power for the <i>upcoming</i> puffs/session (works with v1). v1 ships now; v2 needs firmware to expose electrical signals.</p></div>
+
+<h2><span class="n">02</span> Why it's a real (multivariate) problem</h2>
+<p class="small">Dry puff isn't only "wick can't keep up." Several causes happen <i>even with liquid present</i> — which is exactly why a single threshold misses them and context matters.</p>
+<div class="grid4">
+<div class="cause"><b>Supply &lt; demand</b><br>chain-vaping / high power outpaces wicking</div>
+<div class="cause"><b>Leidenfrost</b><br>too much power → vapour blanket insulates the coil</div>
+<div class="cause"><b>Cold / viscosity</b><br>thick VG in cold weather won't flow to the wick</div>
+<div class="cause"><b>Gunking</b><br>sweet flavours leave a carbon crust that overheats</div>
+</div>
+
+<h2><span class="n">03</span> Runtime pipeline</h2>
+<p class="lead">Safety is a <b>gate at the front</b> that can bypass the model — a clearly-risky reading triggers a safe action immediately.</p>
+<div class="fc">
+  <div class="fc-cap">Fig 1 — per-puff data flow</div>
+  <div class="fc-box hd">Sensor reading<span class="s">poll confirmed signals (per puff)</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-dec">Out-of-bounds gate?<span class="s">metric · composite · cluster-distance · anomaly-cache</span></div>
+  <div class="fc-br">YES <span class="bx">→ safe-state &amp; log (skip model)</span></div>
+  <div class="fc-arr">↓ <b>NO</b></div>
+  <div class="fc-box">Filter / smooth<span class="s">moving-avg · EWMA · Kalman</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-box hd">Model → dry-puff risk score<span class="s">v1 predictive · v2 real-time</span></div>
+  <div class="fc-arr">↓</div>
+  <div class="fc-box">Tiered action<span class="s">see §05</span></div>
+</div>
+
+<h2><span class="n">04</span> The model — cold-start, then a belief that updates</h2>
+<p class="lead">Start simple and stable; personalize by carrying a <b>running risk belief</b> that each puff nudges. This is online Bayesian updating, in plain words.</p>
+<svg class="cyc" viewBox="0 0 580 200" role="img" aria-label="belief update cycle">
+  <defs><marker id="ae" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#a83a1c"/></marker></defs>
+  <rect x="12" y="40" width="162" height="66" rx="12" fill="#fbfaf5" stroke="#a83a1c" stroke-width="2.2"/>
+  <rect x="209" y="40" width="162" height="66" rx="12" fill="#fbfaf5" stroke="#a83a1c" stroke-width="2.2"/>
+  <rect x="406" y="40" width="162" height="66" rx="12" fill="#f6e3da" stroke="#a83a1c" stroke-width="2.2"/>
+  <text x="93" y="68" text-anchor="middle" font-weight="700" font-size="14" fill="#561c0d" font-family="Avenir Next,Helvetica,sans-serif">Prior risk</text>
+  <text x="93" y="86" text-anchor="middle" font-size="10.5" fill="#3c3d36" font-family="SF Mono,Menlo,monospace">belief before this puff</text>
+  <text x="290" y="63" text-anchor="middle" font-weight="700" font-size="14" fill="#561c0d" font-family="Avenir Next,Helvetica,sans-serif">Observe this puff</text>
+  <text x="290" y="81" text-anchor="middle" font-size="10.5" fill="#3c3d36" font-family="SF Mono,Menlo,monospace">how risky-looking? (likelihood)</text>
+  <text x="487" y="68" text-anchor="middle" font-weight="700" font-size="14" fill="#561c0d" font-family="Avenir Next,Helvetica,sans-serif">Updated risk</text>
+  <text x="487" y="86" text-anchor="middle" font-size="10.5" fill="#3c3d36" font-family="SF Mono,Menlo,monospace">posterior belief</text>
+  <path d="M174,73 L207,73" fill="none" stroke="#a83a1c" stroke-width="2.2" marker-end="url(#ae)"/>
+  <path d="M371,73 L404,73" fill="none" stroke="#a83a1c" stroke-width="2.2" marker-end="url(#ae)"/>
+  <path d="M487,106 C487,172 93,172 93,108" fill="none" stroke="#a83a1c" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#ae)"/>
+  <text x="290" y="166" text-anchor="middle" font-size="10.5" fill="#a83a1c" font-family="SF Mono,Menlo,monospace">becomes next prior · with decay →</text>
+</svg>
+<div class="def"><b>In words:</b> offline, we learn from labelled data how likely a "long / hot / chained" puff is when risk is real vs normal. Online, each puff updates the user's risk belief — and that posterior becomes the prior for the next puff. <b>Personalization = maintaining a per-user belief state, not relearning the model online.</b> Cold-start model = logistic / linear regression (simple, stable, hard to overfit).</div>
+
+<h2><span class="n">05</span> Tiered action</h2>
+<div class="tier"><span class="lv" style="background:var(--olive)">LOW</span> normal operation</div>
+<div class="tier"><span class="lv" style="background:var(--ochre)">MEDIUM</span> suggest lower intensity · slightly cap max cloud</div>
+<div class="tier"><span class="lv" style="background:var(--ember)">HIGH</span> soft-cap intensity · "low liquid / reduce intensity" warning</div>
+<div class="tier"><span class="lv" style="background:var(--brick)">CRITICAL</span> block high-power mode · stop firing if liquid estimate empty</div>
+<p class="small">Graduated response (not a blunt cutoff) keeps the experience smooth while removing the unsafe tail. v2 adds the <b>mid-puff</b> power reduction; v1 covers the <b>next-puff</b> tiers above.</p>
+
+<h2><span class="n">06</span> Online vs offline — a sync cycle</h2>
+<svg class="cyc" viewBox="0 0 580 210" role="img" aria-label="device and cloud sync cycle">
+  <defs>
+    <marker id="be" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#a83a1c"/></marker>
+    <marker id="bt" markerWidth="10" markerHeight="10" refX="7" refY="3.2" orient="auto"><path d="M0,0 L8,3.2 L0,6.4 Z" fill="#0b6470"/></marker>
+  </defs>
+  <rect x="22" y="62" width="232" height="86" rx="13" fill="#f6e3da" stroke="#a83a1c" stroke-width="2.2"/>
+  <rect x="326" y="62" width="232" height="86" rx="13" fill="#dfecee" stroke="#0b6470" stroke-width="2.2"/>
+  <text x="138" y="90" text-anchor="middle" font-weight="700" font-size="15" fill="#561c0d" font-family="Avenir Next,Helvetica,sans-serif">DEVICE · online</text>
+  <text x="138" y="109" text-anchor="middle" font-size="11.5" fill="#3c3d36">safety gate · risk score</text>
+  <text x="138" y="127" text-anchor="middle" font-size="11.5" fill="#3c3d36">belief update · tiered action</text>
+  <text x="442" y="90" text-anchor="middle" font-weight="700" font-size="15" fill="#073138" font-family="Avenir Next,Helvetica,sans-serif">CLOUD / APP · offline</text>
+  <text x="442" y="109" text-anchor="middle" font-size="11.5" fill="#3c3d36">train likelihoods · thresholds</text>
+  <text x="442" y="127" text-anchor="middle" font-size="11.5" fill="#3c3d36">fleet drift analysis</text>
+  <path d="M254,84 C292,46 288,46 326,84" fill="none" stroke="#a83a1c" stroke-width="2.2" marker-end="url(#be)"/>
+  <text x="290" y="40" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#a83a1c">usage data (on sync) →</text>
+  <path d="M326,126 C288,164 292,164 254,126" fill="none" stroke="#0b6470" stroke-width="2.2" marker-end="url(#bt)"/>
+  <text x="290" y="184" text-anchor="middle" font-family="SF Mono,Menlo,monospace" font-size="10.5" fill="#0b6470">← model + thresholds (OTA)</text>
+</svg>
+<p class="small">Risk scoring + the belief update run <b>on-device, offline</b> (must work mid-session). Likelihood training, threshold setting, and fleet drift live in the <b>cloud</b> and sync down. Hard cell/thermal limits stay deterministic in firmware regardless.</p>
+
+<h2><span class="n">07</span> Algorithmic-risk accountability</h2>
+<p class="small mono" style="letter-spacing:.04em">maps to the role's stated accountabilities</p>
+<table>
+<tr><th>Risk</th><th>How the pipeline owns it</th></tr>
+<tr><td><b>Model failures</b></td><td>gating + slow adoption · prefer simpler/stabler models · fall back simpler→rule · register failures into the regression set</td></tr>
+<tr><td><b>Edge cases</b></td><td>detect from raw + features + model confidence · prevent via cleaning/normalization · reconcile via capping + cluster fallback</td></tr>
+<tr><td><b>Data drift</b></td><td>new e-liquids / coils / gunking shift "normal" → monitor frequency, behaviour, success-rate → refresh data → retrain (§09)</td></tr>
+<tr><td><b>Hardware variability</b></td><td>coil alloy/TCR &amp; pod design change the signal → decides model + pipeline depth (§10)</td></tr>
+<tr><td><b>Unseen conditions</b></td><td>OOD → don't guess: drop to a rule / safe-state · log for next round</td></tr>
+</table>
+
+<h2><span class="n">08</span> Safety envelope &amp; fallback</h2>
+<div class="fc">
+  <div class="fc-cap">Fig 2 — fallback ladder (degrade, never guess)</div>
+  <div class="fc-dec">Inputs valid &amp; in-distribution?</div>
+  <div class="fc-br" style="color:var(--olive)">YES <span class="bx" style="background:var(--olive-soft);border-color:#bcd28a;color:var(--olive)">→ full risk model · normal tiers</span></div>
+  <div class="fc-arr">↓ partial / uncertain</div>
+  <div class="fc-box" style="background:var(--ochre-soft);border-color:#e3c074;color:#7a530a;font-weight:700">Degraded — rule-only risk · be conservative</div>
+  <div class="fc-arr">↓ missing / OOD</div>
+  <div class="fc-box" style="background:var(--brick-soft);border-color:#dba99e;color:var(--brick);font-weight:700">Safe-state — reduce power / stop firing · log</div>
+</div>
+<div class="banner"><b>Defined <u>with</u> other teams.</b> Hard electrical &amp; thermal limits are <b>firmware</b>'s deterministic cutoffs — ML never relaxes them. Envelopes &amp; safe-states are set with <b>hardware</b>, <b>quality</b>, and <b>regulatory</b>. ML is an early-warning layer <i>inside</i> that box.</div>
+
+<h2><span class="n">09</span> Eval gates &amp; drift loop</h2>
+<table>
+<tr><th>Stage</th><th>Rule</th></tr>
+<tr><td><b>Gold + adversarial</b></td><td>hand-picked (incl. cold-weather, gunked, chain-use) · must pass 100% or correctly refuse</td></tr>
+<tr><td><b>Regression set</b></td><td>accumulated hard cases · no backsliding</td></tr>
+<tr><td><b>Model registry</b></td><td>versioned · reproducible · staged rollout</td></tr>
+<tr><td><b>Live drift</b></td><td>new flavour/coil shifts detected → refresh data → retrain → re-gate</td></tr>
+</table>
+
+<h2><span class="n">10</span> Hardware variability &amp; latency</h2>
+<table>
+<tr><th>Hardware sets…</th><th>Effect</th></tr>
+<tr><td>Which model</td><td>no electrical telemetry → v1 predictive only · with it → v2 real-time</td></tr>
+<tr><td>Coil alloy / TCR</td><td>weak temperature signal → lean on usage/context features instead</td></tr>
+<tr><td>Pipeline depth</td><td>cheaper chip → smaller model + next-puff action; better chip → mid-puff</td></tr>
+<tr><td>Validation</td><td>leave-one-batch / leave-one-pod-design-out — never random</td></tr>
+</table>
+
+<h2><span class="n">11</span> What I'd confirm with BAT</h2>
+<ul class="small">
+<li>Is any electrical telemetry (V, I, R, dR/dt) exposed on-device → decides v1 vs v2.</li>
+<li>Coil alloy / TCR per SKU → is resistance a usable temperature signal?</li>
+<li>Firmware authority + loop rate to act mid-puff; the certification gate for anything touching firing power.</li>
+<li>Access to carbonyl-/burnt-taste-labelled bench data for the gold set.</li>
+</ul>
+
+<div class="foot"><span class="pill">Use Case B</span> &nbsp; Dry-puff prevention. Companion: <code>design-battery.html</code>. Rationale: <code>docs/01_modeling-pipeline.md</code>.</div>
+</div>
+</body>
+</html>

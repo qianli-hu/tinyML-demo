@@ -1,0 +1,6 @@
+# Kept out of the published repo
+papers/
+human-input/*.png
+
+# OS / editor junk
+.DS_Store

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BAT — Knowledge Notes</title>
+<style>
+:root{
+  --paper:#efe9dc;--card:#fcfaf4;--ink:#23211c;--ink2:#403d34;--muted:#736e5f;
+  --rule:#d6cfbd;--rule2:#b2a98f;--teal:#0b6470;--teal-d:#073138;--ember:#a83a1c;--ember-d:#561c0d;
+  --rose:#a72f1e;--olive:#42610f;--amber:#9a6a0e;--navy:#26418c;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Avenir Next","Avenir","Helvetica Neue",Helvetica,sans-serif;font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 80px}
+.mono{font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace}
+.hero{background:var(--teal-d);color:#eef6f6;padding:34px 24px 26px;border-bottom:3px solid var(--teal)}
+.hero .wrap{padding-bottom:0}
+.hero .kick{font:700 11px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#7fd3dc}
+.hero h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:.3em 0 .15em;font-size:32px;font-weight:700;letter-spacing:-.01em}
+.hero p{margin:0;color:#cfe6e7;font-size:14px}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 6px}
+.toc a{font:600 12px/1 "SF Mono",ui-monospace,Menlo,monospace;text-decoration:none;color:var(--teal-d);background:var(--card);border:1px solid var(--rule2);border-radius:20px;padding:6px 12px}
+.toc a:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sec{background:var(--card);border:1px solid var(--rule2);border-left:5px solid var(--teal);border-radius:11px;padding:16px 20px;margin:18px 0;box-shadow:2px 3px 0 rgba(30,28,20,.05)}
+.sec.jd{border-left-color:var(--ember)}.sec.me{border-left-color:var(--navy)}.sec.q{border-left-color:var(--amber)}
+.sec h2{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:0 0 4px;font-size:21px;color:var(--teal-d);display:flex;align-items:baseline;gap:10px}
+.sec.jd h2{color:var(--ember-d)}.sec.me h2{color:#1a2c5e}.sec.q h2{color:#6b4a08}
+.sec h2 .n{font:700 13px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--teal)}
+.sec.jd h2 .n{color:var(--ember)}.sec.me h2 .n{color:var(--navy)}.sec.q h2 .n{color:var(--amber)}
+.sec h3{font-size:14px;margin:15px 0 3px;color:var(--ink);text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+.sec h3 .b{font:700 11px/1 "SF Mono",ui-monospace,Menlo,monospace;background:#eee7d6;border:1px solid var(--rule);border-radius:5px;padding:2px 7px;margin-right:6px;color:var(--teal-d)}
+ul{margin:.4em 0;padding-left:20px}li{margin:5px 0;color:var(--ink2)}ul ul{margin:3px 0}
+ol{margin:.4em 0;padding-left:22px}ol li{margin:5px 0;color:var(--ink2)}
+b,strong{color:var(--ink)}
+code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.8px;background:#eee7d6;border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--teal-d)}
+mark{color:inherit;padding:0 .08em;border-radius:2px;font-weight:600}
+mark.a{background:linear-gradient(transparent 56%,#ffe08a 56%)}
+mark.t{background:linear-gradient(transparent 56%,#a5e5dc 56%)}
+mark.r{background:linear-gradient(transparent 56%,#ffc1b5 56%)}
+mark.g{background:linear-gradient(transparent 56%,#cdeaa3 56%)}
+.tip{background:#fff8e6;border:1px solid #ecd58c;border-radius:8px;padding:9px 13px;margin:10px 0;font-size:13.6px}
+.tip b{color:var(--amber)}
+.warn{background:#fdeede;border:1px solid #e3a988;border-left:4px solid var(--ember);border-radius:8px;padding:9px 13px;margin:10px 0;font-size:13.6px}
+.warn b{color:var(--ember-d)}
+.ex{background:#fdeede;border:1px dashed #e3a988;border-radius:7px;padding:8px 12px;font-size:13.2px;margin:7px 0}
+.ds{margin:.4em 0;padding:0;list-style:none}
+.ds li{margin:6px 0;padding-left:0}
+.ds b{color:var(--teal-d)}
+.foot{margin-top:46px;padding-top:16px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
+@media print{.hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sec{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <div class="kick">BAT · Edge AI · revision sheet</div>
+  <h1>Knowledge Notes</h1>
+  <p>TinyML · drift · data · algorithms · testing · quantization · JD mapping — key terms highlighted.</p>
+</div></div>
+<div class="wrap">
+
+<div class="toc">
+  <a href="#mind">01 keep in mind</a><a href="#fallback">02 fallback</a><a href="#drift">03 drift / anomaly</a>
+  <a href="#data">04 training data</a><a href="#algos">05 algorithms</a><a href="#testing">06 testing</a>
+  <a href="#quant">07 quantization</a><a href="#eval">08 eval metrics</a><a href="#cache">09 cache</a>
+  <a href="#jd">10 addressing JD</a><a href="#me">11 why me</a>
+</div>
+
+<div class="sec" id="mind">
+<h2><span class="n">01</span> Things to keep in mind</h2>
+<ul>
+<li><b>Model compression:</b> <mark class="t">tree pruning</mark> · F1 / normalization, <mark class="t">feature selection</mark> · <mark class="t">matrix factorization</mark></li>
+<li><b>Quantization</b> (float32 → INT8) — see §07</li>
+<li><b><mark class="a">Distillation</mark>:</b> the student learns a blend of the <b>correct output</b> + the <b>teacher's scores</b>. Why? Where the teacher is <mark class="r">more confident / more focused, the student should match it</mark> — often the <mark class="r">safety cases</mark>.</li>
+</ul>
+</div>
+
+<div class="sec" id="fallback">
+<h2><span class="n">02</span> Fallback strategy</h2>
+<ul>
+<li>Metrics point to failure → <mark class="a">fall back to milder tuning / simpler model / rule-based model</mark>.</li>
+<li>Triggers: model <b>failure-rate spike</b> · single-feature <b>outlier</b> · aggregated <b>distribution / embedding drift</b> · implicit metric failure (<mark class="r">revenue drop, customer complaints</mark>).</li>
+<li><b><mark class="t">Different hardware → different decision regions.</mark></b> A more capable chip → more capable model → handles a <mark class="a">wilder range of the distribution</mark>.</li>
+</ul>
+</div>
+
+<div class="sec" id="drift">
+<h2><span class="n">03</span> Drift &amp; anomaly detection</h2>
+<div class="tip"><b>On-device ≠ online.</b> On-device: <mark class="t">user cache / LRU → nearest-neighbour</mark> for fast response. Offline/training loop: <mark class="r">false-negative &amp; model-failure indicators must be defined well</mark> — emergency-cutoff rate, resistance spike.</div>
+<ul>
+<li><b>1 · Single-feature abnormal-rate spike</b> — abnormal-temperature rate, charge-count rate…</li>
+<li><b>2 · User profiling as <mark class="t">embeddings</mark></b> — total deviation from the usual distribution.</li>
+<li><b>3 · <mark class="r">Avoid the aggregated trap</mark></b> (← work experience). Split by <b>product</b>, by <b>pod</b>: did complaint or revenue rise/fall? <mark class="a">Scrape online / news / forums → sentiment analysis → agentic loop to pin down the bug.</mark></li>
+<li><b>4 · Anomaly detection</b> — <mark class="t">z-score threshold</mark> · <mark class="t">isolation forest</mark> · <mark class="t">one-class SVM</mark> (hyperplane/hypersphere) · <mark class="t">autoencoder / embedding</mark>.</li>
+</ul>
+</div>
+
+<div class="sec" id="data">
+<h2><span class="n">04</span> Getting the training data</h2>
+<h3><span class="b">types</span></h3>
+<ul>
+<li><mark class="t">synthetic data</mark></li>
+<li><mark class="t">clustering / cohort &amp; abnormal detection</mark> for labelling</li>
+<li>data from <mark class="t">other similar disciplines</mark> (transfer)</li>
+<li>curated + user data → <mark class="t">semi-supervised</mark> training <mark class="a">based on data augmentation</mark></li>
+<li><mark class="t">lab data</mark></li>
+</ul>
+<p style="margin:6px 0 0"><b>Test sets:</b> <mark class="a">gold · adversarial · regression</mark>.</p>
+</div>
+
+<div class="sec" id="algos">
+<h2><span class="n">05</span> TinyML algorithms</h2>
+<p class="mono" style="font-size:12px;color:var(--muted)">why does each work · where to apply</p>
+<ul>
+<li><b>Rule-based</b></li>
+<li><b><mark class="t">Logistic vs linear regression</mark></b></li>
+<li><b>SVM / one-class SVM</b> — <mark class="a">maximize margin while minimizing classification error</mark></li>
+<li><b>Naive Bayes</b> — incl. <mark class="t">recursive Bayesian</mark> &amp; Gaussian NB</li>
+<li><b>Isolation forest / autoencoder</b></li>
+<li><b>1D-CNN</b> — fixed window captures <mark class="a">sudden voltage sag/spike, slow recovery, abnormal shape in recent memory</mark> (more relevant than long history). <mark class="r">Utmost concern is safety.</mark></li>
+<li><b>tinyLSTM</b> — from RNN: <mark class="t">input gate · forget gate · output gate · cell state · hidden state</mark> = selected old memory (through gates) + selected new info.
+  <ul><li><mark class="g">Usually prefer 1D-CNN</mark> — better quantization, faster / lower latency, deterministic, better accuracy overall.</li>
+  <li>LSTM → tinyLSTM: <mark class="t">drop gates · matrix factorization · INT8 quantize</mark>.</li></ul></li>
+<li><b>Random forest</b> — bagging (sample w/ replacement), <mark class="t">majority vote</mark>, shallow trees (ok bias, high variance).</li>
+<li><b>Gradient-boosted trees</b> — additive (AdaBoost adjusts boundary on residuals; gradient keeps each step right).
+  <ul><li><b><mark class="a">GBT vs RF:</mark></b> RF = majority vote · GBT = additive. <mark class="g">GBT stronger with fewer trees</mark> (less memory) &amp; <mark class="g">more native quantization support</mark>.</li></ul></li>
+</ul>
+</div>
+
+<div class="sec" id="testing">
+<h2><span class="n">06</span> Testing <span style="font-weight:400;font-size:12.5px;color:var(--muted)">— the dataset pipeline (DQN)</span></h2>
+<ul class="ds">
+<li><b>Training data / simulator</b> — used to train the <mark class="t">float DQN</mark>.</li>
+<li><b>Validation scenarios</b> — tune <mark class="a">reward weights, architecture, checkpoint, hyperparameters</mark>.</li>
+<li><b>Quantization calibration set</b> — representative states to set <mark class="t">INT8 ranges</mark>. <mark class="r">Not used for final evaluation.</mark></li>
+<li><b>Golden test set</b> — curated normal/important cases · <mark class="a">compare float vs quantized behaviour</mark>.</li>
+<li><b>Adversarial / stress test set</b> — corner cases: <mark class="r">repeated long puffs, low battery, hot ambient, blocked airflow, near-dry pod/stick</mark>.</li>
+<li><b>Final holdout / release test</b> — <mark class="t">locked set or locked simulator seeds/scenarios</mark> · final <mark class="a">go / no-go</mark> on the deployed quantized model.</li>
+</ul>
+</div>
+
+<div class="sec q" id="quant">
+<h2><span class="n">07</span> Quantization <span style="font-weight:400;font-size:12.5px;color:var(--muted)">— INT8 calibration</span></h2>
+<h3><span class="b">how</span> INT8 calibration works</h3>
+<ul>
+<li>Happens <mark class="a">after the float weights are trained &amp; frozen</mark>.</li>
+<li>The quantizer converts float <b>weights</b> and — more importantly — float <b>activations</b> into INT8.</li>
+<li>INT8 ≈ <mark class="t">256 buckets</mark> → must decide the <mark class="a">float range</mark> those buckets cover (e.g. <code>−4.0 … +4.0</code> or <code>0 … 12.0</code>).</li>
+<li>Feed a <mark class="t">representative set of input states</mark> → observe the <mark class="a">internal activation ranges layer by layer</mark>.</li>
+<li>Corrections: it's usually <code>float32</code> (not float64); calibration is about the <mark class="r">hidden-layer activation distributions from realistic inputs</mark>, not just the raw feature distribution.</li>
+<li>The paper: <mark class="t">INT8 post-training quantization</mark> with a representative calibration set before deploying to <b>RP2040</b>.</li>
+</ul>
+<h3><span class="b">design</span> the calibration set</h3>
+<ul>
+<li><b>Cover</b> common usage + safety-relevant hard cases: <mark class="a">normal / long / repeated puffs, low battery, hot ambient, cold start, weak airflow, near-dry consumable</mark>.</li>
+</ul>
+<div class="warn"><b>Don't let absurd outliers dominate.</b> If they do, the <mark class="r">INT8 range gets too wide → normal-case precision drops</mark>. Truly extreme / unsafe states → handle with <mark class="r">deterministic fallback</mark>, not by hoping the quantized DQN generalizes.</div>
+<p style="margin:8px 0 0"><b>BAT framing:</b> the quantized DQN optimizes <mark class="g">LOW/MED/HIGH within the normal operating envelope</mark>, while <mark class="r">hard firmware rules handle impossible, out-of-distribution, or safety-critical states</mark>.</p>
+</div>
+
+<div class="sec" id="eval">
+<h2><span class="n">08</span> Evaluation metrics</h2>
+<ul>
+<li><b><mark class="r">False negative is more damaging than false positive</mark></b> → <mark class="a">recall &gt; precision</mark>.</li>
+<li>100 positive events: better to fire <b>120</b> covering all than fire <b>80</b> at 100% accuracy.</li>
+<li>Optimize for <mark class="a">high recall with a controlled false-positive rate</mark>.</li>
+</ul>
+</div>
+
+<div class="sec" id="cache">
+<h2><span class="n">09</span> Where can we use cache?</h2>
+<ul>
+<li><mark class="t">whitelist / blacklist</mark> (pods, users)</li>
+<li><b><mark class="a">On-device failure-mode patch:</mark></b> cache failures as <b>embeddings</b>; next loop, do a <mark class="t">rapid lookup before running the model</mark> — if distance small, <mark class="r">override the preset</mark>. Later push to cloud + merge with other users for retraining.
+  <ul><li><b>Cautions:</b> use <mark class="t">LRU</mark> (least-recently-used) · use an <mark class="t">expiration timer</mark> (~5 min).</li></ul></li>
+</ul>
+</div>
+
+<div class="sec jd" id="jd">
+<h2><span class="n">10</span> Addressing the JD</h2>
+<p class="mono" style="font-size:12px;color:var(--muted)">the accountabilities they're hiring for → my answers</p>
+
+<h3><span class="b">a</span> Algorithmic / modeling risk</h3>
+<ol>
+<li>false positive / precision vs <mark class="r">false negative / recall</mark></li>
+<li><mark class="t">bias-variance tradeoff</mark>, <mark class="a">safety / quality / energy tradeoff</mark></li>
+<li>model governance <mark class="r">not clearly defined</mark> (raise it)</li>
+<li><mark class="a">latency risk</mark></li>
+</ol>
+
+<h3><span class="b">b</span> Model failure <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12.5px">— two tradeoffs &amp; caching</span></h3>
+<ol>
+<li><b>Overfitting</b> → <mark class="t">feature engineering</mark> (<mark class="a">window sliding to avoid losing failure information</mark>) &amp; <mark class="t">model selection</mark>.</li>
+<li><b>Dataset not well-defined</b> → gold &amp; adversarial/stress/on-device + standard + regression.
+  <div class="ex"><b>Example:</b> 20k holdout, 200 edge/adversarial cases. A model that <mark class="r">fails on the 200 but passes the rest = counted as a failure.</mark></div></li>
+<li><mark class="t">Caching</mark> + the <mark class="t">regression dataset</mark>.</li>
+</ol>
+
+<h3><span class="b">c</span> Edge cases <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);font-size:12.5px">— layer by layer</span></h3>
+<ul>
+<li><b><mark class="r">Most extreme edge case → default to fallback.</mark></b></li>
+<li><b>During training:</b> <mark class="a">upsample when data scarce</mark> · test against different <mark class="t">noise</mark> &amp; environmental profiles.</li>
+<li><b>During eval:</b> ensure they're represented in gold/adversarial + standard · <mark class="a">sensitivity test</mark>.</li>
+</ul>
+
+<h3><span class="b">d</span> Data drift</h3>
+<ol>
+<li>drift detection</li>
+<li>find the cause</li>
+<li>retrain &amp; <mark class="a">model registry for fast response</mark>
+  <ul><li>make sure <mark class="r">testing / backtesting benefits from the adjustments</mark> — otherwise overfitting</li>
+  <li><mark class="t">dry-run a few models under the registry</mark></li></ul></li>
+<li>(on-device adjustment)</li>
+</ol>
+</div>
+
+<div class="sec me" id="me">
+<h2><span class="n">11</span> Why me?</h2>
+<ul>
+<li><mark class="a">AI roadmap</mark></li>
+<li><b>Modeling roadmap</b> — <mark class="g">Reinforcement learning</mark>, <mark class="g">transfer learning</mark></li>
+</ul>
+</div>
+
+<div class="foot">BAT edge-AI revision sheet · companion: <code>rl.html</code></div>
+</div>
+</body>
+</html>
