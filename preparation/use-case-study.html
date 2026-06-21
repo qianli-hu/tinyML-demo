@@ -6,64 +6,62 @@
 <title>BAT AI — Use-Case Map</title>
 <style>
 :root{
-  --paper:#ece9de;--card:#fcfaf4;--ink:#21241d;--ink2:#3d4034;--muted:#6f6c5d;
-  --rule:#d4cdba;--rule2:#aea584;
-  --green:#2f6b3a;--green-d:#163a20;--green-soft:#e2efd8;
-  --teal:#0b6470;--ember:#a83a1c;--berry:#7a3470;--amber:#9a6a0e;--rose:#a72f1e;--navy:#26418c;
+  --bg:#15140f;--card:#211d16;--card2:#29241b;--ink:#ece6d6;--ink2:#c6bfac;--muted:#928b79;
+  --rule:#39332a;--rule2:#4e4736;
+  --green:#6fb85a;--green-lt:#8fd277;--green-d:#16301c;--green-soft:#18260f;
+  --teal:#4bb6c2;--ember:#e8744a;--berry:#c585b8;--amber:#dcab40;--rose:#ef8a6f;--olive:#9cc06a;--navy:#7e9bea;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);
+body{margin:0;background:var(--bg);color:var(--ink);
   font-family:"Avenir Next","Avenir","Helvetica Neue",Helvetica,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 .wrap{max-width:900px;margin:0 auto;padding:0 24px 80px}
 .mono{font-family:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace}
-.hero{position:relative;background:var(--green-d);color:#e9f4e2;padding:36px 24px 28px;overflow:hidden;border-bottom:3px solid var(--green)}
-.hero:before{content:"";position:absolute;inset:0;opacity:.15;background-image:linear-gradient(var(--green) 1px,transparent 1px),linear-gradient(90deg,var(--green) 1px,transparent 1px);background-size:26px 26px}
+.hero{position:relative;background:linear-gradient(135deg,#16331d,#0a1a0f);color:#e7f3e2;padding:36px 24px 28px;overflow:hidden;border-bottom:3px solid var(--green)}
+.hero:before{content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#6fb85a 1px,transparent 1px),linear-gradient(90deg,#6fb85a 1px,transparent 1px);background-size:26px 26px}
 .hero .wrap{position:relative;padding-bottom:0}
 .hero .kick{font:700 11px/1 "SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.2em;text-transform:uppercase;color:#9ed8a6}
-.hero h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:.3em 0 .15em;font-size:31px;font-weight:700;letter-spacing:-.01em}
-.hero p{margin:0;color:#cfe7c8;font-size:14px;max-width:680px}
-.note{background:#fff8e6;border:1px solid #ecd58c;border-radius:9px;padding:11px 15px;margin:18px 0;font-size:13.4px}
+.hero h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:.3em 0 .15em;font-size:31px;font-weight:700;letter-spacing:-.01em;color:#eef6ea}
+.hero p{margin:0;color:#cae4c4;font-size:14px;max-width:680px}
+.note{background:#2a2412;border:1px solid #5b4d27;border-radius:9px;padding:11px 15px;margin:18px 0;font-size:13.4px;color:var(--ink2)}
 .note b{color:var(--amber)}
-h2{margin:42px 0 12px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--green-d);font-weight:800;border-top:2px solid var(--ink);padding-top:9px;display:flex;align-items:baseline;gap:10px}
+h2{margin:42px 0 12px;font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--green-lt);font-weight:800;border-top:2px solid var(--rule2);padding-top:9px;display:flex;align-items:baseline;gap:10px}
 h2 .n{font:700 13px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--green)}
-mark{color:inherit;padding:0 .08em;border-radius:2px;font-weight:600}
-mark.a{background:linear-gradient(transparent 56%,#ffe08a 56%)}
-mark.t{background:linear-gradient(transparent 56%,#a5e5dc 56%)}
-mark.r{background:linear-gradient(transparent 56%,#ffc1b5 56%)}
-mark.g{background:linear-gradient(transparent 56%,#cdeaa3 56%)}
+mark{color:inherit;padding:0 .12em;border-radius:3px;font-weight:600}
+mark.a{background:rgba(232,193,92,.15);color:#edcf86}
+mark.t{background:rgba(95,210,222,.14);color:#82d8e1}
+mark.r{background:rgba(236,130,104,.16);color:#f1a991}
+mark.g{background:rgba(156,200,106,.15);color:#bbde90}
 .lead{font-size:15.5px;color:var(--ink)}
 b,strong{color:var(--ink)}
-code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;background:#eee7d6;border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--green-d)}
-/* product-line badges */
+code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;background:#2c2619;border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--green-lt)}
 .line{display:inline-block;font:700 10px/1 "SF Mono",ui-monospace,Menlo,monospace;padding:3px 7px;border-radius:5px;color:#fff;margin-right:3px;letter-spacing:.03em}
-.vuse{background:var(--teal)}.glo{background:var(--ember)}.velo{background:var(--berry)}.all{background:#555}
-/* tier ladder */
+.vuse{background:#0e6a78}.glo{background:#b4451f}.velo{background:#7a3470}.all{background:#555048}
 .ladder{margin:14px 0}
 .tier{display:flex;align-items:center;gap:14px;border-radius:11px;padding:13px 16px;margin:8px 0;color:#fff}
-.tier .badge{font:800 12px/1 "SF Mono",ui-monospace,Menlo,monospace;background:rgba(255,255,255,.2);border-radius:6px;padding:5px 9px;flex:0 0 auto}
+.tier .badge{font:800 12px/1 "SF Mono",ui-monospace,Menlo,monospace;background:rgba(0,0,0,.28);border-radius:6px;padding:5px 9px;flex:0 0 auto}
 .tier .tb{font-size:13.5px}.tier .tb b{color:#fff}
-.t1{background:var(--green)}.t2{background:var(--berry)}.t3{background:var(--teal)}
-/* quadrant */
+.t1{background:#2f6b3a}.t2{background:#6e3a66}.t3{background:#0e5a66}
 .quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 4px}
 .cell{border:1.5px solid var(--rule2);border-radius:10px;padding:12px 14px;background:var(--card);min-height:120px}
 .cell .qh{font-weight:800;font-size:13px;margin-bottom:7px}
 .cell .qh span{display:block;font:600 10.5px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--muted);font-weight:400;margin-top:2px;letter-spacing:.03em}
-.qwin{border-color:var(--green);background:var(--green-soft)}.qwin .qh{color:var(--green-d)}
-.qbet{border-color:#e3c074;background:#fdf3df}.qbet .qh{color:#7a530a}
-.qfill,.qdep{background:#f3f0e7}
-.chip{display:inline-block;font-size:12px;font-weight:600;background:#fff;border:1px solid var(--rule2);border-radius:20px;padding:4px 9px;margin:3px 4px 0 0;color:var(--ink)}
+.qwin{border-color:var(--green);background:#18260f}.qwin .qh{color:var(--green-lt)}
+.qbet{border-color:#7a5a1e;background:#2a2110}.qbet .qh{color:var(--amber)}
+.qfill,.qdep{background:#1f1b14}.qfill .qh,.qdep .qh{color:var(--ink2)}
+.chip{display:inline-block;font-size:12px;font-weight:600;background:#2a241b;border:1px solid var(--rule2);border-radius:20px;padding:4px 9px;margin:3px 4px 0 0;color:var(--ink)}
 .axis{font:700 10px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;text-align:center;margin-top:4px}
-/* use-case cards */
-.uc{background:var(--card);border:1px solid var(--rule2);border-left:5px solid var(--green);border-radius:11px;padding:14px 17px;margin:13px 0;box-shadow:2px 3px 0 rgba(25,30,20,.05)}
-.uc h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:0 0 3px;font-size:18px;color:var(--green-d)}
+.uc{background:var(--card);border:1px solid var(--rule2);border-left:5px solid var(--green);border-radius:11px;padding:14px 17px;margin:13px 0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.uc h3{font-family:"Iowan Old Style",Palatino,Georgia,serif;margin:0 0 3px;font-size:18px;color:var(--green-lt)}
 .uc .meta{font:600 11px/1 "SF Mono",ui-monospace,Menlo,monospace;color:var(--muted);margin:4px 0 8px}
-.uc .meta .hi{color:var(--green-d)}
+.uc .meta .hi{color:var(--green-lt)}
 .uc ul{margin:.3em 0;padding-left:18px}.uc li{margin:3px 0;color:var(--ink2);font-size:13.7px}
-.uc .smart{background:var(--green-soft);border:1px solid #bcd9a6;border-radius:7px;padding:7px 11px;margin-top:8px;font-size:13px}
-.uc .smart b{color:var(--green-d)}
-.uc.velo{border-left-color:var(--berry)}.uc.velo h3{color:#5c2456}.uc.velo .smart{background:#f3e4f0;border-color:#dcc0d6}.uc.velo .smart b{color:#5c2456}
-.foot{margin-top:46px;padding-top:16px;border-top:2px solid var(--ink);font-size:12.5px;color:var(--muted)}
+.uc .smart{background:#18260f;border:1px solid #3f5e28;border-radius:7px;padding:7px 11px;margin-top:8px;font-size:13px;color:var(--ink2)}
+.uc .smart b{color:#a9d989}
+.uc.velo{border-left-color:var(--berry)}.uc.velo h3{color:#d6a8d0}.uc.velo .smart{background:#261826;border-color:#5a3a55}.uc.velo .smart b{color:#d6a8d0}
+.uc.edge{border-left-color:var(--teal)}.uc.edge h3{color:#82d8e1}
+.uc.back{border-left-color:var(--navy)}.uc.back .smart{background:#161d2e;border-color:#34406b}.uc.back .smart b{color:#9fb4f0}
+.foot{margin-top:46px;padding-top:16px;border-top:2px solid var(--rule2);font-size:12.5px;color:var(--muted)}
 @media (max-width:680px){.quad{grid-template-columns:1fr}}
 @media print{.hero,.tier{-webkit-print-color-adjust:exact;print-color-adjust:exact}.uc,.cell{break-inside:avoid}}
 </style>
@@ -87,7 +85,7 @@ code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;backgro
 <p class="lead"><mark class="g">Win T1 &amp; T2 across every line first</mark> (cheap "smart" claims + a data flywheel), and let that fund the T3 edge work on Vuse/glo. This portfolio view is exactly the JD's <i>"platform strategy, not point solutions."</i></p>
 
 <h2><span class="n">02</span> Priority — impact × effort</h2>
-<div class="axis">↑ higher impact ·  rows: top = high impact</div>
+<div class="axis">rows: top = high impact</div>
 <div class="quad">
   <div class="cell qwin"><div class="qh">★ Quick wins <span>high impact · low effort</span></div>
     <span class="chip">Replenishment / auto-reorder</span><span class="chip">Recommender (flavor/strength)</span><span class="chip">GenAI assistant</span><span class="chip">Pack authentication</span></div>
@@ -153,7 +151,7 @@ code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;backgro
 </div>
 
 <h2><span class="n">04</span> On-device edge AI <span style="font-weight:400;font-size:12px;color:var(--muted)">— the big bets (Vuse / glo)</span></h2>
-<div class="uc" style="border-left-color:var(--teal)">
+<div class="uc edge">
   <div class="meta"><span class="line vuse">VUSE</span><span class="line glo">GLO</span> see full design docs: <code>design-battery.html</code> · <code>design-drypuff.html</code></div>
   <ul>
   <li><b>Battery / remaining-puffs</b> — calibrated "≥N puffs left" + charge-ahead nudge.</li>
@@ -161,10 +159,10 @@ code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;backgro
   <li><b>Adaptive heating (RL)</b> — sequential LOW/MED/HIGH control balancing taste, battery, dry-hit (see <code>rl.html</code>).</li>
   <li><b>Flavour AutoTune personalization</b> — extend Vuse's existing Smart-Chip control with on-device preference learning.</li>
   </ul>
-  <div class="smart" style="background:var(--green-soft);border-color:#bcd9a6"><b>Smart claim:</b> "the device understands how <i>you</i> vape and protects every puff."</div>
+  <div class="smart"><b>Smart claim:</b> "the device understands how <i>you</i> vape and protects every puff."</div>
 </div>
 
-<div class="uc" style="border-left-color:var(--teal)">
+<div class="uc edge">
   <h3>Pod Health &amp; Spec-Deviation Detection</h3>
   <div class="meta"><span class="line vuse">VUSE</span><span class="line glo">GLO</span> impact <span class="hi">HIGH</span> · v1 quick / v2 edge · quality + anti-counterfeit</div>
   <ul>
@@ -173,7 +171,7 @@ code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;backgro
   <li><b><mark class="a">Layer 2 — ML anomaly (v2, edge):</mark></b> compare the pod's <mark class="t">measured signature</mark> (coil resistance, heat-up transient, vaporization &amp; liquid-decay behaviour) against the <b>reference profile for that SKU</b> → flag significant deviation. Catches what metadata can't: <mark class="r">degraded liquid, tampering, out-of-spec manufacturing</mark>.</li>
   <li><b>Method:</b> <mark class="t">per-SKU one-class / anomaly detection</mark> (same family as dry-puff) — train the "in-spec" profile, score the distance. <mark class="g">Deterministic-first, ML-second</mark> — consistent with the safety philosophy.</li>
   </ul>
-  <div class="smart" style="background:var(--green-soft);border-color:#bcd9a6"><b>Smart claim:</b> "your device knows if a pod is genuine, fresh, and performing to factory spec — and tells you the moment it isn't."</div>
+  <div class="smart"><b>Smart claim:</b> "your device knows if a pod is genuine, fresh, and performing to factory spec — and tells you the moment it isn't."</div>
 </div>
 
 <h2><span class="n">05</span> Velo — fixing the "meh" <span style="font-weight:400;font-size:12px;color:var(--muted)">(modern oral, no device)</span></h2>
@@ -194,13 +192,13 @@ code{font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12.6px;backgro
 </div>
 
 <h2><span class="n">06</span> Back-office <span style="font-weight:400;font-size:12px;color:var(--muted)">— lowest risk, high ROI (not consumer-facing)</span></h2>
-<div class="uc" style="border-left-color:var(--navy)">
+<div class="uc back">
   <ul>
   <li><b>Demand forecasting</b> — SKU/flavor-level, all lines.</li>
   <li><b>Manufacturing vision QA</b> — defect / coil / pouch-fill inspection.</li>
   <li><b>Predictive maintenance</b> — factory line uptime.</li>
   </ul>
-  <div class="smart" style="background:#e6eaf6;border-color:#c2cdee"><b>Why mention it:</b> shows I see the <i>whole</i> AI portfolio, not just the shiny edge demo — and these fund themselves quickly.</div>
+  <div class="smart"><b>Why mention it:</b> shows I see the <i>whole</i> AI portfolio, not just the shiny edge demo — and these fund themselves quickly.</div>
 </div>
 
 <h2><span class="n">07</span> The one-paragraph pitch</h2>

@@ -9,11 +9,11 @@
 ### fallback strategy
 - rule-based 
   - threshold fallback
-  - sensor failure: missing sensor, noisy sensor
+  - sensor failure: missing sensor, noisy sensor, model failure rate spike
 - model prediction confidence fallback
-  - for the **cases where model is not confident**, fall back (in binary case, prediction value near 0.5)
+  - the **cases where model is not confident**, (in binary case, prediction value near 0.5)
 - out-of-distribution case fallback
-  - model failure rate spike | single feature outlier detected, aggregated distribution/embedding drift detected | other implicit metric failure (revnue sudden decline, customer complains)
+  - single feature outlier detected, aggregated distribution/embedding drift detected | other implicit metric failure (revnue sudden decline, customer complains)
   - **for some models that can take nan as values, fallback can mean mute some features rather than changing to a lesser model**
 - **different hardwares** fallback: might entail different regions of decision
   - a more capable hardware, thus a more capable model should handle a more dynamic/wilder range of distribution 
@@ -21,15 +21,8 @@
   - memory error
   - model runtime error
 
-### drift detection (4 methods) & anomaly detection
-**drft/anomaly detection is different on device and online**
-  - on-device: user **cache** or LRU structure => nearest neighbor for fast response | training loop/offline: **false negative indication/ model failure indication, needs to be defined well**  ememrgency cutoff rate, resistance spike
-1. single feature abormal rate spike 
-  - abonormal temperature rate, charge count rate etcetc
-2. user profiling as embeddings, total deviation from usual distribution
-3. **avoid aggregated trap (can mention work experience)**. divide into products, into pods: if complain rate or purchase/revenue has increased/decrease. **scrape data online, news or forums, and get sentimental analysis and use agentic loop to pin down possible bugs/abnormality**
-4. anomaly detection
-  - z-score threshold | isolation forest |one-class SVM(use hyperplance/hypersphere to separate normal from outlier) | autoencoder/embedding
+### anomaly detection
+- z-score threshold | isolation forest | one-class SVM(use hyperplance/hypersphere to separate normal from outlier) | autoencoder/embedding
 
 ### getting the training data
 - types of training data
@@ -70,6 +63,14 @@ what is LSTM?
     - rf: majority vote vs GBT: additive
     - GBT is stronger with less trees (less memory usage), GBT has more native quantize support 
 
+### where can we use cache?
+- whitelist/blacklist (pods, users)
+- **on-device failure mode patch** and what **cautions** to apply
+  - cache failures on-device as embedding, and for the next loop, execute a rapid lookup before running the models. If dist small, override the preset. ==> this later goes on cloud and merge with other users for retraining
+  - caution:
+    - use **LRU** (least recently used)
+    - use expiration timer (5 minutes)
+
 ### testing procedure
 - Training data / simulator:
 used to train the float DQN
@@ -97,27 +98,34 @@ Calibration happens after the float model weights are already trained and frozen
 
 Your point about normal cases and important edge cases is exactly right. The calibration set should cover common usage plus safety-relevant difficult cases: normal puffs, long puffs, repeated puffs, low battery, hot ambient, cold start, weak airflow, near-dry consumable, etc. But you do not want calibration to be dominated by absurd outliers, because then the INT8 range becomes too wide and normal-case precision gets worse. Truly extreme or unsafe states should be handled by deterministic fallback logic, not by hoping the quantized DQN generalizes. In BAT language: the quantized DQN can optimize LOW/MED/HIGH within the normal operating envelope, while hard firmware rules handle impossible, out-of-distribution, or safety-critical states.
 
-### evaluation metrics
+### evaluation metrics & risk
 - **false negative is more damaging than false positive** hence why recall is more important than precision
 - 100 positive events; it is better to fire 120 times covering all than firing only 80 times with 100pct accuracy.
 Optimize for **high recall with controlled false positive rate**
 
-### where can we use cache?
-- whitelist/blacklist (pods, users)
-- **on-device failure mode patch** and what **cautions** to apply
-  - cache failures on-device as embedding, and for the next loop, execute a rapid lookup before running the models. If dist small, override the preset. ==> this later goes on cloud and merge with other users for retraining
-  - caution:
-    - use **LRU** (least recently used)
-    - use expiration timer (5 minutes)
-
-### addressing JD
-- algorithmic/modeling **risk**
+- (from JD) algorithmic/modeling **risk**
 1. false positive/precision vs ** false negative/recall**
 2. bias variance tradeoff/overfit, **safety/quality/energy** tradeoff
 3. model governance not clearly defined
 4. 经验之谈： dont fix what not broken. When risk is a factor, default to simpler models unless proven extensively otherwise.
 
-- model failure
+### drift detection
+**drft/anomaly detection is different on device and online**
+  - on-device: user **cache** or LRU structure => nearest neighbor for fast response | training loop/offline: **false negative indication/ model failure indication, needs to be defined well**  ememrgency cutoff rate, resistance spike
+1. single feature abormal rate spike 
+  - abonormal temperature rate, charge count rate etcetc
+2. user profiling as embeddings, total deviation from usual distribution
+3. **avoid aggregated trap (can mention work experience)**. divide into products, into pods: if complain rate or purchase/revenue has increased/decrease. **scrape data online, news or forums, and get sentimental analysis and use agentic loop to pin down possible bugs/abnormality**
+
+- (from JD) data drift
+1. drift detection
+2. find out cause
+3. model retrain & **model registry for fast response**
+  - make sure **testing/backtesting benefit from adjustments** -- otherwise overfitting
+  - need to **dry run** a few models under registry
+4. (on-device adjustment)
+
+### model failure (from JD)
 two tradeoffs and caching: precision recall tradeoff & performance/latency, energy tradeoff
 1. overfitting, feature engineering and model selection
   - feature engineering: window sliding to aoivd loss of failure information
@@ -126,26 +134,16 @@ two tradeoffs and caching: precision recall tradeoff & performance/latency, ener
   - example: 20k holdout, 200 edge/adversarial cases. A model fails on 200 but succeeds on rest should be counted as a failure.
 3. caching, and regression dataset
 
-- edge cases (layer by layer)
-  - **most extreme edge case or if it causes security risk**: default to fallback
-  - during training:
-    - upsampling when data scarce
-    - test against different **noise** and environmental profile 
-  during eval:
-  -  make sure they are represented in gold/adversarial dataset + standard dataset
-  - **4. sensitivity test**
-
-- data drift
-1. drift detection
-2. find out cause
-3. model retrain & **model registry for fast response**
-  - make sure **testing/backtesting benefit from adjustments** -- otherwise overfitting
-  - need to **dry run** a few models under registry
-4. (on-device adjustment)
+### edge cases (from JD, layer by layer)
+- **most extreme edge case or if it causes security risk**: default to fallback
+- during training:
+  - upsampling when data scarce
+  - test against different **noise** and environmental profile 
+- during eval:
+  - make sure they are represented in gold/adversarial dataset + standard dataset
+  - **sensitivity test**
 
 ## why me?
 - AI roadmap
 - modeling roadmap
   - **Reinforcement learning,** transfer learning
-
-
